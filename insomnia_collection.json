@@ -1,0 +1,113 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-04-28",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_aglets",
+      "_type": "workspace",
+      "name": "Aglets – Produtos API",
+      "description": "Collection para testes da API de Produtos"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_aglets",
+      "name": "Base",
+      "data": {
+        "base_url": "http://localhost:8000/api"
+      }
+    },
+    {
+      "_id": "fld_products",
+      "_type": "request_group",
+      "parentId": "wrk_aglets",
+      "name": "Produtos"
+    },
+    {
+      "_id": "req_list",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products",
+      "parameters": [],
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_filter",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Listar com filtros",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products",
+      "parameters": [
+        { "name": "name",      "value": "mouse" },
+        { "name": "min_price", "value": "50" },
+        { "name": "max_price", "value": "200" },
+        { "name": "page",      "value": "1" },
+        { "name": "per_page",  "value": "10" }
+      ],
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_create",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Criar produto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/products",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept",       "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Mouse Gamer\",\n  \"description\": \"Mouse com 6 botões e RGB\",\n  \"price\": 149.90,\n  \"stock\": 50\n}"
+      }
+    },
+    {
+      "_id": "req_show",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Exibir produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products/1",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_update",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Atualizar produto",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/products/1",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept",       "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"price\": 129.90,\n  \"stock\": 45\n}"
+      }
+    },
+    {
+      "_id": "req_delete",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Remover produto",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/products/1",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    }
+  ]
+}
